@@ -1,0 +1,232 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #6a11cb 100%);
+    overflow: hidden;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    top: -80px;
+    left: -80px;
+    filter: blur(20px);
+}
+
+body::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    background: rgba(255, 126, 95, 0.18);
+    border-radius: 50%;
+    bottom: -70px;
+    right: -70px;
+    filter: blur(20px);
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    padding: 40px 32px;
+    border-radius: 22px;
+    text-align: center;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    z-index: 1;
+    animation: fadeUp 0.8s ease;
+}
+
+h1 {
+    -webkit-text-fill-color: transparent;
+    background: linear-gradient(135deg, #db6d52, #feb49b, #fd9175, #feb49b, #fd9175);
+    background-clip: text;
+    text-transform: uppercase;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 26px;
+    letter-spacing: 0.5px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    text-align: left;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+input[type="date"] {
+    width: 100%;
+    padding: 14px 16px;
+    padding-right: 42px;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    outline: none;
+    font-size: 1rem;
+    color: #222;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+input[type="date"]:hover {
+    transform: translateY(-1px);
+}
+
+input[type="date"]:focus {
+    border-color: #ff7e5f;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(255, 126, 95, 0.22), 0 10px 24px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+/* Calendar icon styling for Chrome/Safari */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.85;
+    filter: invert(30%) sepia(90%) saturate(2000%) hue-rotate(330deg) brightness(100%) contrast(95%);
+    transition: 0.3s ease;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+    transform: scale(1.08);
+}
+
+/* Day field - Orange */
+input[type="date"]::-webkit-datetime-edit-day-field {
+    color: #ff7e5f;
+    font-weight: 700;
+    padding: 0 4px;
+}
+
+/* Month field - Purple */
+input[type="date"]::-webkit-datetime-edit-month-field {
+    color: #667eea;
+    font-weight: 700;
+    padding: 0 4px;
+}
+
+/* Year field - Dark Purple */
+input[type="date"]::-webkit-datetime-edit-year-field {
+    color: #764ba2;
+    font-weight: 700;
+    padding: 0 4px;
+}
+
+/* Separators (slashes) */
+input[type="date"]::-webkit-datetime-edit-text {
+    color: #555;
+    padding: 0 2px;
+}
+
+button {
+    width: 100%;
+    padding: 14px 16px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ff7e5f, #feb47b);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+#result {
+    margin-top: 22px;
+    padding: 16px 14px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    min-height: 24px;
+    color: #fff;
+    line-height: 1.6;
+    background: rgba(255, 126, 95, 0.2);
+    border: 1px solid rgba(255, 126, 95, 0.4);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    transition: all 0.4s ease;
+    animation: slideIn 0.5s ease;
+    box-shadow: 0 6px 16px rgba(255, 126, 95, 0.15);
+    display: none;
+}
+
+#result:not(:empty) {
+    display: block;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 30px 20px;
+        border-radius: 18px;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    button,
+    input[type="date"] {
+        font-size: 0.95rem;
+    }
+}
